@@ -1,0 +1,526 @@
+.bodyy {
+    background: url("../imagenes/distopico.png") center / cover no-repeat fixed black;
+    text-align: center;
+    min-height: 100vh;
+
+}
+
+.body-1 {
+    background: url("../imagenes/FondoTHG.png") center / cover no-repeat fixed black;
+    text-align: center;
+    min-height: 100vh;
+
+}
+
+.body-2 {
+    background: url("../imagenes/fondoTWD.png") center / cover no-repeat fixed black;
+    text-align: center;
+    min-height: 100vh;
+
+}
+
+.body-3 {
+    background: url("../imagenes/fondoTMR.png") center / cover no-repeat fixed black;
+    text-align: center;
+    min-height: 100vh;
+
+}
+
+.body-4 {
+    background: url("../imagenes/fondoTVD.png") center / cover no-repeat fixed black;
+    text-align: center;
+    min-height: 100vh;
+
+}
+
+.body-5 {
+    background: url("../imagenes/fondoD.png") center / cover no-repeat fixed black;
+    text-align: center;
+    min-height: 100vh;
+
+}
+
+.body-6 {
+    background: black;
+    color: #ffffff;
+    text-align: center;
+    min-height: 100vh;
+
+}
+
+body.modo-claro {
+    background-color: #f8f9fa !important;
+    color: #212529 !important;
+}
+
+body.modo-claro .accordion-item,
+body.modo-claro .card {
+    background-color: #ffffff !important;
+    color: #212529 !important;
+    border-color: #dee2e6 !important;
+}
+
+
+
+.container-portada {
+    width: 100%;
+    overflow: hidden;
+}
+
+.img-portada {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    justify-content: block;
+
+}
+
+.h2-biv {
+    font-family: georgia, serif;
+    font: 50px;
+}
+
+.h3-biv {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+}
+
+
+
+.submit {
+    color: #fff5f5;
+
+
+    text-align: center;
+
+}
+
+.navbar {
+    background-color: #264329;
+}
+
+.navbar-1 {
+    background-color: #582509;
+}
+
+.navbar-2 {
+    background-color: #23451d;
+}
+
+.navbar-3 {
+    background-color: #262f43;
+}
+
+.navbar-4 {
+    background-color: #410719;
+}
+
+.navbar-5 {
+    background-color: #073c41;
+}
+
+.navbar-6 {
+    background-color: #4a4f25;
+}
+
+.h1-1 {
+    background-color: #582509;
+}
+
+.h5-1 {
+    background-color: #582509;
+}
+
+.h1-2 {
+    background-color: #23451d;
+}
+
+.h5-2 {
+    background-color: #23451d;
+}
+
+.h1-3 {
+    background-color: #262f43;
+}
+
+.h5-3 {
+    background-color: #262f43;
+}
+
+.h1-4 {
+    background-color: #410719;
+}
+
+.h5-4 {
+    background-color: #410719;
+}
+
+.h1-5 {
+    background-color: #073c41;
+}
+
+.h5-5 {
+    background-color: #073c41;
+}
+
+.h5-6 {
+    background-color: #073c41;
+}
+
+
+
+
+
+
+
+.h1 {
+    color: rgb(5, 8, 7);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+
+}
+
+.submit-black {
+    color: #ffffff;
+    background-color: #000000;
+    text-align: center;
+}
+
+.h2 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: normal;
+
+}
+
+.h5 {
+    color: rgb(68, 106, 91);
+    font-family: 'rubik angustiada', system-ui, sans-serif;
+    font-size: 45px;
+    font-style: italic;
+    letter-spacing: 2px;
+    text-align: center;
+
+}
+
+
+.mi-carrusel {
+    width: 90%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+.mi-carrusel .carousel-item img {
+    height: 400px;
+    object-fit: cover;
+}
+
+.hero {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+
+    height: 400px;
+
+    background-size: cover;
+    background-position: center;
+}
+
+.cartas-contenedor {
+    text-align: center;
+}
+
+.carta {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    margin: 30px auto;
+    text-align: center;
+
+}
+
+.carta:hover {
+    transform: scale(1.10);
+
+
+}
+
+.carta img {
+    width: 200px;
+    display: block;
+
+
+
+}
+
+.img-mini {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+
+
+}
+
+.card-mini .card-title {
+    font-size: 0.85rem;
+    margin-top: 5px;
+
+}
+
+@media (min-width: 992px) {
+    .row-cols-lg-7>* {
+        flex: 0 0 auto;
+        width: 14.2857%;
+
+    }
+}
+
+
+.imagenes {
+    display: flex;
+    gap: 20px;
+
+}
+
+.imagenes img {
+
+    width: 300px;
+    height: 400px;
+    object-fit: contain;
+    justify-content: center;
+
+
+}
+
+.boton-f {
+    width: auto;
+    min-width: 140px;
+    height: 85px;
+    padding: 5px 15px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.boton-f img {
+    max-height: 100%;
+    object-fit: contain;
+}
+
+
+.boton-f img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+
+}
+
+#btn-subir {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: none;
+    transition: opacity 0.3s ease;
+}
+
+.btn-subir {
+    width: 50px;
+    height: auto;
+    cursor: pointer;
+}
+
+.btn-subir {
+    display: inline-block;
+    transition: transform 0.3s ease;
+    margin: 50px auto;
+    padding: 5px 10px;
+    border-radius: 4px;
+    width: 200px;
+    height: 100px;
+
+
+}
+
+.h3-sub {
+    color: #fff5f5;
+    background-color: #000000;
+    text-align: center;
+}
+
+.cartas-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+@media (max-width: 900px) {
+    .cartas-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .cartas-4 {
+        grid-template-columns: 1fr;
+    }
+}
+
+.cartas-4 .carta {
+    width: 100%;
+    height: 380px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+}
+
+.cartas-4 .carta img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.cartas-4 .carta h3 {
+    margin: 10px 0;
+    text-align: center;
+}
+
+.card-personaje {
+    background-color: #ffffff;
+    border: none;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+.container-gif {
+    height: 210px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    overflow: hidden;
+}
+
+
+.gif-personaje {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+
+.panel-distopico {
+    background-color: rgba(16, 16, 16, 0.9);
+    border: 1px solid #808080;
+    border-radius: 8px;
+    position: sticky;
+    top: 20px;
+}
+
+.alerta-box {
+    background-color: rgba(255, 193, 7, 0.1);
+    border-left: 4px solid #ffc107;
+    border-radius: 4px;
+}
+
+.blockquote-distopico {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-left: 3px solid #808080;
+    font-size: 0.9rem;
+}
+
+
+html.modo-claro,
+html.modo-claro body,
+html.modo-claro [class^="body"] {
+    background-image: none !important;
+    background-color: #cdd9c6 !important;
+    color: #000000 !important;
+}
+
+
+html.modo-claro .navbar,
+html.modo-claro [class*="navbar-"] {
+    background-color: #4e75b4 !important;
+    border-bottom: 2px solid #06080d !important;
+}
+
+
+html.modo-claro .navbar .nav-link,
+html.modo-claro .navbar .navbar-brand {
+    color: #000000 !important;
+    font-weight: bold;
+}
+
+
+html.modo-claro h1,
+
+
+html.modo-claro h4,
+html.modo-claro h5,
+html.modo-claro h6,
+
+
+html.modo-claro label,
+html.modo-claro [class*="h1-"],
+html.modo-claro [class*="h5-"],
+html.modo-claro .h3-sub {
+    background-color: transparent !important;
+    color: #7f2b2b !important;
+    text-shadow: none !important;
+}
+
+html.modo-claro h2,
+
+html.modo-claro h3,
+html.modo-claro li,
+
+html.modo-claro span,
+html.modo-claro label,
+html.modo-claro [class*="h1-"],
+html.modo-claro [class*="h5-"],
+html.modo-claro .h3-sub {
+    background-color: transparent !important;
+    color: #0a0a0a !important;
+    text-shadow: none !important;
+}
+
+
+html.modo-claro .h3-sub {
+    border-bottom: 3px solid #0b110b !important;
+}
+
+
+html.modo-claro form,
+html.modo-claro .card,
+html.modo-claro .card-personaje,
+html.modo-claro .panel-distopico,
+html.modo-claro .dropdown-menu {
+    background-color: #15252c !important;
+    color: #4daabb !important;
+    border: 1px solid #cbd5e1 !important;
+}
+
+html.modo-claro .form-control {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #94a3b8 !important;
+}
+
+
+html.modo-claro #theme-toggle {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+}
