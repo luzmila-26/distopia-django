@@ -136,7 +136,7 @@ def agregar_resena(request, obra_id):
             comentario=comentario
         )
 
-    return redirect('inicio')
+    return redirect('ver_resenas', obra_id=obra.id)
 
 def ver_resenas(request, obra_id):
     obra = get_object_or_404(Obra, id=obra_id)
@@ -146,3 +146,11 @@ def ver_resenas(request, obra_id):
         'obra': obra,
         'resenas': resenas
     })
+    
+def lista_resenas(request):
+    obras = Obra.objects.all()
+    return render(request, 'app1/lista_resenas.html', {
+        'obras': obras
+    })
+    
+    
