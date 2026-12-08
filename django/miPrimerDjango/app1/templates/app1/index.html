@@ -36,7 +36,13 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link mi-boton" href="#seccion-personajes">Personajes 𖠋</a>
+                            <a class="nav-link mi-boton" href="#seccion-personajes">Más ArtÍculos 𖠋</a>
+
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'lista_personajes' %}">
+                                Personajes
+                            </a>
                         </li>
 
                         <li class="nav-item">
@@ -44,6 +50,7 @@
                             <a class="nav-link" href="{% url 'lista_resenas' %}">
                                 Reseñas
                             </a>
+
                         </li>
 
                         <li class="nav-item">
@@ -136,9 +143,7 @@
             <div class="carousel-item">
                 <img src="{% static 'app1/imagenes/grupoTWD.png' %}" class="d-block w-100" alt="portada">
             </div>
-            <div class="carousel-item">
-                <img src="{% static 'app1/imagenes/desierto-theMaze.jpg' $}" class="d-block w-100" alt="portada">
-            </div>
+            
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -552,7 +557,7 @@
         <hr>
 
         <section id="seccion-personajes">
-            <h3 class=" h3-sub submit"><b>PERSONAJES</b></h3>
+            <h3 class=" h3-sub submit"><b>Otros Personajes</b></h3>
 
         </section>
         <div class="cartas-4">

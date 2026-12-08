@@ -20,4 +20,5 @@ urlpatterns = [
     path('resenas/agregar/<int:obra_id>/', views.agregar_resena, name='agregar_resena'),
     path('resenas/<int:obra_id>/', views.ver_resenas, name='ver_resenas'),
     path('resenas/', views.lista_resenas, name='lista_resenas'),
+    path('personajes1/', views.lista_personajes, name='lista_personajes'),
 ]

@@ -1,7 +1,7 @@
 
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
-from catalogo.models import Obra
+from catalogo.models import Obra, Personaje
 
 
 def index(request):
@@ -153,4 +153,9 @@ def lista_resenas(request):
         'obras': obras
     })
     
-    
+def lista_personajes(request):
+    personajes = Personaje.objects.select_related('obra').all()
+
+    return render(request, 'app1/personajes1.html', {
+        'personajes': personajes
+    })
