@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'app1/css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Mis favoritos | Archivo Central</title>
+</head>
+<body class="bodyy">
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="{% url 'inicio' %}">ARCHIVO CENTRAL | 🗁</a>
+                <a class="nav-link" href="{% url 'inicio' %}">Volver al inicio</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+        <h2 class="submit-black text-center">MIS HISTORIAS FAVORITAS</h2>
+
+        {% if obras_favoritas %}
+            <div class="row justify-content-center">
+                {% for obra in obras_favoritas %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card p-3 h-100">
+                            <h4>{{ obra.titulo }}</h4>
+                            <p>{{ obra.descripcion }}</p>
+                            <span>{{ obra.get_categoria_display }}</span>
+
+                            <form method="post" action="{% url 'quitar_favorito' obra.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger mt-3">
+                                    Quitar de favoritos
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center mt-4">Todavía no guardaste ninguna historia en favoritos.</p>
+        {% endif %}
+    </main>
+
+</body>
+</html>

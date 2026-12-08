@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=divice-widht, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'app1/css/style.css' %}">
     <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-budle.min.css" />
-   
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
     <title>Dystopian World</title>
@@ -18,49 +18,60 @@
 
 <body class="bodyy">
 
-
     <header id="inicio">
-        <nav class="navbar navbar-expand-lg navbar-light ">
+        <nav class="navbar navbar-expand-lg navbar-light">
             <div class="container-fluid">
-                <a class="navbar-brand" href="#">ARCHIVO CENTRAL | 🗁</a>
+                <a class="navbar-brand" href="{% url 'inicio' %}">ARCHIVO CENTRAL | 🗁</a>
+
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
                     aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
+
                 <div class="collapse navbar-collapse" id="navbarNavDropdown">
                     <ul class="navbar-nav">
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="index/">Home 🏠︎</a>
+                            <a class="nav-link active" aria-current="page" href="{% url 'inicio' %}">Home 🏠︎</a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link mi-boton" href="#seccion-personajes">Personajes 𖠋 </a>
+                            <a class="nav-link mi-boton" href="#seccion-personajes">Personajes 𖠋</a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link" href="Formulario/">Registrarse </a>
+                            <a class="nav-link" href="{% url 'favoritos' %}">Mis favoritos ♡</a>
                         </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'registrarme' %}">Registrarse</a>
+                        </li>
+
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
                                 Cambia de Tema
                             </a>
+
                             <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                <li><a class="dropdown-item" href="#">
+                                <li>
+                                    <a class="dropdown-item" href="#">
                                         <button id="theme-toggle" class="btn btn-outline-light btn-sm ms-2">
                                             Modo Oscuro
-                                        </button></a>
+                                        </button>
+                                    </a>
                                 </li>
-
-
                             </ul>
                         </li>
                     </ul>
-
-
                 </div>
             </div>
         </nav>
     </header>
+
+
+
+
 
     <div>
         <br>
@@ -71,7 +82,46 @@
         <h3 class="h3-biv submit"><b>Elegí una historia. Conocé a sus personajes. Descubrí su mundo.</b></h3>
 
         <hr>
+        <div class="buscador-historias">
+            <form action="{% url 'buscar_historias' %}" method="get">
+                <input type="text" name="q" placeholder="Buscar una historia..." aria-label="Buscar una historia">
+                <button type="submit">Buscar</button>
+            </form>
+        </div>
     </div>
+    {% if consulta %}
+    <section class="resultados-busqueda container my-4">
+        <h3>Resultados de búsqueda</h3>
+
+        {% if resultados %}
+        <div class="row justify-content-center">
+            {% for obra in resultados %}
+            <div class="col-md-4 mb-3">
+                <div class="card p-3 h-100">
+                    <h5>{{ obra.titulo }}</h5>
+                    <p>{{ obra.descripcion }}</p>
+                    <span>{{ obra.get_categoria_display }}</span>
+
+                    <form method="post" action="{% url 'agregar_favorito' obra.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-primary mt-3">
+                            ♡ Agregar a favoritos
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p>No se encontraron historias con ese nombre.</p>
+        {% endif %}
+    </section>
+    {% endif %}
+
+
+
+
+
 
 
 
@@ -84,7 +134,7 @@
                 <img src="{% static 'app1/imagenes/grupoTWD.png' %}" class="d-block w-100" alt="portada">
             </div>
             <div class="carousel-item">
-                <img src="{% static 'app1/imagenes/desierto_maze.png' $}" class="d-block w-100" alt="portada">
+                <img src="{% static 'app1/imagenes/desierto-theMaze.jpg' $}" class="d-block w-100" alt="portada">
             </div>
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
@@ -107,7 +157,7 @@
 
     <main>
         <nav>
-            <h3 class="submit-black"><b>ARTÍCULOS DESTACADOS</b></h3>
+            <h3 class="submit-black"><b>DESTACADOS</b></h3>
 
 
             <h1 class="h1-1 submit"> ⠀ ⠀ ⠀ ⠀ ⠀ ⠀ ⠀ </h1>
@@ -120,21 +170,23 @@
                 <div class="col">
                     <div class="card card-mini  border-0 text-center bg-transparent">
                         <a href="the-hunger-games/" class="carta saga-card ">
-                            <img src="{% static 'app1/imagenes/Kathniss.jpg' %}" class="card-img-top img-mini" alt="Katniss Everdeen">
+                            <img src="{% static 'app1/imagenes/Kathniss.jpg' %}" class="card-img-top img-mini"
+                                alt="Katniss Everdeen">
                         </a>
 
                         <div class="card-body p-1">
                             <h6 class="card-title text-primary fw-bold mb-0">Katniss Everdeen</h6>
                         </div>
                     </div>
+
                 </div>
 
 
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="the-hunger-games/" class="carta saga-card ">
-                            <img src="{% static 'app1/imagenes/peeta.jpg' %}" alt="peeta mellark" class="card-img-top img-mini"
-                                alt="Peeta Mellark">
+                            <img src="{% static 'app1/imagenes/peeta.jpg' %}" alt="peeta mellark"
+                                class="card-img-top img-mini" alt="Peeta Mellark">
                         </a>
 
                         <div class="card-body p-1">
@@ -147,7 +199,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="the-hunger-games/" class="carta saga-card ">
-                            <img src="{% static 'app1/imagenes/Gale Hawthorne.jpg' %}" class="card-img-top img-mini" alt="Gale Hawthorne">
+                            <img src="{% static 'app1/imagenes/Gale Hawthorne.jpg' %}" class="card-img-top img-mini"
+                                alt="Gale Hawthorne">
                         </a>
 
                         <div class="card-body p-1">
@@ -160,7 +213,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="the-hunger-games/" class="carta saga-card ">
-                            <img src="{% static 'app1/imagenes/Presidente Snow.jpg' %}" class="card-img-top img-mini" alt="Presidente Snow">
+                            <img src="{% static 'app1/imagenes/Presidente Snow.jpg' %}" class="card-img-top img-mini"
+                                alt="Presidente Snow">
                         </a>
 
                         <div class="card-body p-1">
@@ -170,16 +224,30 @@
                 </div>
 
 
+
+
             </div>
             <h5 class="h5-1 submit">⠀ ⠀ ⠀ ⠀ ⠀ ⠀ ⠀ ⠀ </h5>
             <div class="row justify-content-center text-center my-4">
                 <div class=" col-12 col-md-6 col-lg-4">
                     <a href="the-hunger-games/" class="carta saga-card ">
-                        <img src="{% static 'app1/imagenes/theHungerGames.png' $}" class="img-fluid" alt="The Hunger Games">
+                        <img src="{% static 'app1/imagenes/theHungerGames.png' %}" class="img-fluid"
+                            alt="The Hunger Games">
                     </a>
                 </div>
 
             </div>
+            {% if obras.hunger_games %}
+            <div class="text-center my-3">
+                <form method="post" action="{% url 'agregar_favorito' obras.hunger_games.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary">
+                        ♡ Agregar a favoritos
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+
 
             <h1 class="h1-2 submit">⠀ ⠀ ⠀ ⠀ ⠀ ⠀ ⠀ ⠀ </h1>
             <div
@@ -189,7 +257,8 @@
                 <div class=" col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="walking-dead/" class="carta saga-card">
-                            <img src="{% static 'app1/imagenes/Rick Grimes.jpg' %}" class="card-img-top img-mini" alt="Rick Grimes">
+                            <img src="{% static 'app1/imagenes/Rick Grimes.jpg' %}" class="card-img-top img-mini"
+                                alt="Rick Grimes">
 
                         </a>
 
@@ -203,7 +272,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="walking-dead/" class="carta saga-card">
-                            <img src="{% static 'app1/imagenes/Negan.jpg' %}" alt="negan" class="card-img-top img-mini" alt="negan">
+                            <img src="{% static 'app1/imagenes/Negan.jpg' %}" alt="negan" class="card-img-top img-mini"
+                                alt="negan">
 
                         </a>
 
@@ -217,7 +287,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="walking-dead/" class="carta saga-card">
-                        <img src="{% static 'app1/imagenes/Daryl Dixon.jpg' %}" class="card-img-top img-mini" alt="Daryl dixon">
+                            <img src="{% static 'app1/imagenes/Daryl Dixon.jpg' %}" class="card-img-top img-mini"
+                                alt="Daryl dixon">
 
                         </a>
 
@@ -231,7 +302,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="walking-dead/" class="carta saga-card">
-                            <img src="{% static 'app1/imagenes/Michonne.jpg' %}" class="card-img-top img-mini" alt="Michonne">
+                            <img src="{% static 'app1/imagenes/Michonne.jpg' %}" class="card-img-top img-mini"
+                                alt="Michonne">
 
                         </a>
 
@@ -247,7 +319,8 @@
             <div class="row justify-content-center text-center my-4">
                 <div class="col-12 col-md-6 col-lg-4">
                     <a href="walking-dead/" class="carta saga-card">
-                        <img src="{% static 'app1/imagenes/pngwing.com.png' %}" class="img-fluid " alt="The Walking Dead">
+                        <img src="{% static 'app1/imagenes/pngwing.com.png' %}" class="img-fluid "
+                            alt="The Walking Dead">
                     </a>
                 </div>
 
@@ -261,7 +334,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="the-maze-runner/" class="carta saga-card">
-                            <img src="{% static 'app1/imagenes/Thomas.jpg' %}" class="card-img-top img-mini" alt="thomas">
+                            <img src="{% static 'app1/imagenes/Thomas.jpg' %}" class="card-img-top img-mini"
+                                alt="thomas">
                         </a>
 
                         <div class="card-body p-1">
@@ -301,7 +375,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="the-maze-runner/" class="carta saga-card">
-                            <img src="{% static 'app1/imagenes/Teresa.jpg' %}" class="card-img-top img-mini" alt="teresa">
+                            <img src="{% static 'app1/imagenes/Teresa.jpg' %}" class="card-img-top img-mini"
+                                alt="teresa">
                         </a>
 
                         <div class="card-body p-1">
@@ -315,7 +390,8 @@
             <div class="row justify-content-center text-center m- 4">
                 <div class="col-12 col-md-6 col-lg-4">
                     <a href="the-maze-runner/" class="carta saga-card">
-                        <img src="{% static 'app1/imagenes/The-Maze-Runner-PNG-HD-Quality.png' %}" class="img-fluid" alt="The Maze Runner">
+                        <img src="{% static 'app1/imagenes/The-Maze-Runner-PNG-HD-Quality.png' %}" class="img-fluid"
+                            alt="The Maze Runner">
                     </a>
                 </div>
             </div>
@@ -329,7 +405,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="the-vampire-diaries/" class=" carta saga-card">
-                            <img src="{% static 'app1/imagenes/Elena Gilbert.jpg' %}" class="card-img-top img-mini" alt="elena Gilbert">
+                            <img src="{% static 'app1/imagenes/Elena Gilbert.jpg' %}" class="card-img-top img-mini"
+                                alt="elena Gilbert">
                         </a>
 
                         <div class="card-body p-1">
@@ -342,8 +419,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="the-vampire-diaries/" class=" carta saga-card">
-                            <img src="{% static 'app1/imagenes/Damon Salvatore.jpg' %}" alt="negan" class="card-img-top img-mini"
-                                alt="Demon Salvatore">
+                            <img src="{% static 'app1/imagenes/Damon Salvatore.jpg' %}" alt="negan"
+                                class="card-img-top img-mini" alt="Demon Salvatore">
                         </a>
 
                         <div class="card-body p-1">
@@ -370,7 +447,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="the-vampire-diaries/" class=" carta saga-card">
-                            <img src="{% static 'app1/imagenes/Klaus Mikaelson.jpg' %}" class="card-img-top img-mini" alt="Klaus Mikaelson">
+                            <img src="{% static 'app1/imagenes/Klaus Mikaelson.jpg' %}" class="card-img-top img-mini"
+                                alt="Klaus Mikaelson">
                         </a>
 
                         <div class="card-body p-1">
@@ -386,7 +464,8 @@
             <div class="row justify-content-center text-center my-4">
                 <div class="col-12 col-md-6 col-lg-4">
                     <a href="the-vampire-diaries/" class="carta saga-card">
-                        <img src="{% static 'app1/imagenes/the-vampire-diaries.png' %}" class="img-fluid" alt="The Vampire Diaries">
+                        <img src="{% static 'app1/imagenes/the-vampire-diaries.png' %}" class="img-fluid"
+                            alt="The Vampire Diaries">
                     </a>
                 </div>
 
@@ -400,7 +479,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="Divergent/" class="carta saga-card">
-                            <img src="{% static 'app1/imagenes/Beatrice  Prior.jpg' %}" class="card-img-top img-mini" alt="Beatrice Prior">
+                            <img src="{% static 'app1/imagenes/Beatrice  Prior.jpg' %}" class="card-img-top img-mini"
+                                alt="Beatrice Prior">
                         </a>
 
                         <div class="card-body p-1">
@@ -413,8 +493,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="Divergent/" class="carta saga-card">
-                            <img src="{% static 'app1/imagenes/Tobias Eaton 4.jpg' %}" alt="negan" class="card-img-top img-mini"
-                                alt="Tobias eaton 4">
+                            <img src="{% static 'app1/imagenes/Tobias Eaton 4.jpg' %}" alt="negan"
+                                class="card-img-top img-mini" alt="Tobias eaton 4">
                         </a>
 
                         <div class="card-body p-1">
@@ -427,7 +507,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="Divergent/" class="carta saga-card">
-                            <img src="{% static 'app1/imagenes/Caleb Prior.jpg' %}" class="card-img-top img-mini" alt="Caleb Prior">
+                            <img src="{% static 'app1/imagenes/Caleb Prior.jpg' %}" class="card-img-top img-mini"
+                                alt="Caleb Prior">
                         </a>
 
                         <div class="card-body p-1">
@@ -440,7 +521,8 @@
                 <div class="col">
                     <div class="card card-mini border-0 text-center bg-transparent">
                         <a href="Divergent/" class="carta saga-card">
-                            <img src="{% static 'app1/imagenes/Peter Hayes.jpg' %}" class="card-img-top img-mini" alt="peter">
+                            <img src="{% static 'app1/imagenes/Peter Hayes.jpg' %}" class="card-img-top img-mini"
+                                alt="peter">
                         </a>
 
                         <div class="card-body p-1">
@@ -512,14 +594,14 @@
             </div>
 
             <div class=" carta-4 carta">
-                <img class="img-4" src="{% static 'app1/imagenes/maggie.jpg'n %}" alt="Maggie">
+                <img class="img-4" src="{% static 'app1/imagenes/maggie.jpg' %}" alt="Maggie">
                 <h3 class="submit">Maggie</h3>
             </div>
 
 
 
             <div class="carta-1 carta">
-                <img class="img-1" src="{% static 'app1/imagenes/gally.jpg ' %}" alt="Gally">
+                <img class="img-1" src="{% static 'app1/imagenes/gally.jpg' %}" alt="Gally">
                 <h3 class="submit">Garry</h3>
             </div>
 
