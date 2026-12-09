@@ -5,6 +5,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib import messages
 from catalogo.models import Obra, Personaje, Resena, Favorito
+from app1.models import MensajeContacto
 
 
 def index(request):
@@ -30,8 +31,25 @@ def index(request):
 
 
 def contacto(request):
-    return render(request, 'app1/contacto.html')
+    if request.method == 'POST':
+        nombre = request.POST.get('nombre', '').strip()
+        correo = request.POST.get('correo', '').strip()
+        asunto = request.POST.get('asunto', '').strip()
+        mensaje = request.POST.get('mensaje', '').strip()
 
+        if nombre and correo and asunto and mensaje:
+            MensajeContacto.objects.create(
+                nombre=nombre,
+                correo=correo,
+                asunto=asunto,
+                mensaje=mensaje
+            )
+            messages.success(request, '¡Tu mensaje se envió correctamente!')
+            return redirect('contacto')
+
+        messages.error(request, 'Completá todos los campos.')
+
+    return render(request, 'app1/contacto.html')
 
 def registrarme(request):
     if request.method == 'POST':

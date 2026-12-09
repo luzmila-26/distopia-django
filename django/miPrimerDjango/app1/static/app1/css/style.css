@@ -549,3 +549,13 @@ html.modo-claro #theme-toggle {
         transform: translateY(0);
     }
 }
+.footer-contacto {
+    margin-top: 50px;
+    padding: 30px 15px;
+    background-color: #55b87b;
+    color: white;
+}
+
+.footer-contacto a {
+    text-decoration: none;
+}
