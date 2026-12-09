@@ -1,294 +1,276 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends 'app1/base.html' %}
+{% load static %}
 
-<head>
-    <meta charset="UTF-8">
+{% block titulo %}The Maze Runner | Archivo Central{% endblock %}
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-budle.min.css" />
-    <link href=" https://unkg.com/boxicons@2.1.4/css/boxicons.min.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-    <title>Dystopian World</title>
+{% block clase_body %}body-3{% endblock %}
 
-</head>
-<html>
+{% block estilos %}
+<link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
+{% endblock %}
 
-<body class="body-3">
-    <header id="inicio">
-        <nav class="navbar-3 navbar navbar-expand-lg navbar-light ">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="index.html">ARCHIVO CENTRAL | 🗁</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="index.html">Home 🏠︎</a>
+{% block navegacion %}
+<header id="inicio">
+    <nav class="navbar-3 navbar navbar-expand-lg navbar-light">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="{% url 'inicio' %}">
+                ARCHIVO CENTRAL
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+                aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{% url 'inicio' %}">
+                            Home
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+{% endblock %}
+
+{% block contenido %}
+
+<main class="container-fluid my-4">
+    <div class="row g-4">
+
+        <div class="col-lg-7 col-md-12">
+
+            <div class="card card-personaje mb-3">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-4 col-4 container-gif">
+                        <img src="{%static 'app1/imagenes/thomasGIF.gif' %}" class="gif-personaje" alt="Thomas">
+                    </div>
+                    <div class="col-md-8 col-8">
+                        <div class="card-body">
+                            <h5 class="card-title">Thomas</h5>
+                            <p class="card-text">Thomas es el protagonista de Correr o Morir. Despierta en el Área
+                                sin recordar su pasado y comienza a buscar respuestas junto a los demás habitantes.
+                                Es curioso, valiente, impulsivo y tiene una fuerte necesidad de proteger a sus
+                                amigos.</p>
+                            <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-personaje mb-3">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-4 col-4 container-gif">
+                        <img src="{% static 'app1/imagenes/newtGIF.gif' %}" class="gif-personaje" alt="Newt">
+                    </div>
+                    <div class="col-md-8 col-8">
+                        <div class="card-body">
+                            <h5 class="card-title">Newt</h5>
+                            <p class="card-text">Newt es uno de los líderes del Área y uno de los amigos más
+                                cercanos de Thomas. Es responsable, comprensivo y protector con los demás
+                                habitantes. Su relación con Thomas y Minho es especialmente importante.</p>
+                            <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-personaje mb-3">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-4 col-4 container-gif">
+                        <img src="{%static 'app1/imagenes/minhoGIF.gif' %}" class="gif-personaje" alt="Minho">
+                    </div>
+                    <div class="col-md-8 col-8">
+                        <div class="card-body">
+                            <h5 class="card-title">Minho</h5>
+                            <p class="card-text">Minho es el encargado de los corredores del Área y uno de los
+                                personajes más habilidosos para explorar el Laberinto. Es rápido, decidido y tiene
+                                una personalidad sarcástica, aunque demuestra una gran lealtad hacia sus amigos.</p>
+                            <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-personaje mb-3">
+                <div class="row g-0 align-items-center">
+                    <div class="col-md-4 col-4 container-gif">
+                        <img src="{% static 'app1/imagenes/teresaGIF.gif' %}" class="gif-personaje" alt="Teresa">
+                    </div>
+                    <div class="col-md-8 col-8">
+                        <div class="card-body">
+                            <h5 class="card-title">Teresa Agnes</h5>
+                            <p class="card-text">Teresa es la primera chica que llega al Área y tiene una conexión
+                                especial con Thomas. Es inteligente y tiene conocimientos relacionados con CRUEL y
+                                los experimentos que rodean a los protagonistas.</p>
+                            <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-5 col-md-12">
+            <div class="panel-distopico p-4 text-light">
+
+                <div class="panel-header mb-3 pb-2 border-bottom border-secondary">
+                    <span class="badge bg-warning text-dark mb-2">REGISTRO DE CRUEL</span>
+                    <h3 class="m-0 text-uppercase">MONITOR DEL LABERINTO</h3>
+                    <small class="text-muted">Terminal de Control - Sector del Área</small>
+                </div>
+
+                <div class="panel-body">
+                    <p class="small text-secondary">Estado en tiempo real de la sección Alpha, corredores y
+                        actividad de Penitentes.</p>
+
+                    <div class="alerta-tmr p-3 mb-3">
+                        <h6 class="text-warning font-monospace fw-bold m-0">ALERTA: CIERRE DE PUERTAS</h6>
+                        <small>Las puertas del Laberinto se cerrarán al anochecer. Todos los Corredores deben
+                            regresar inmediatamente.</small>
+                    </div>
+
+                    <h6 class="text-uppercase text-muted border-bottom border-secondary pb-1 mt-4 mb-2 small">
+                        Estatus de Sectores</h6>
+
+                    <ul class="list-unstyled agenda-list">
+                        <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                            <span>El Área (The Glade):</span>
+                            <strong class="text-success">Zona Segura</strong>
                         </li>
-
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
-                                data-bs-toggle="dropdown" aria-expanded="false">
-                                Cambia de Tema
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                <li><a class="dropdown-item" href="#">
-                                        <button id="theme-toggle" class="btn btn-outline-light btn-sm ms-2">
-                                            Modo Oscuro
-                                        </button></a>
-                                </li>
-
-
-                            </ul>
+                        <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                            <span>Sección 7 del Laberinto:</span>
+                            <strong class="text-danger">Abierta / Penitentes Activos</strong>
+                        </li>
+                        <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                            <span>Sujeto A2 (Thomas):</span>
+                            <strong class="text-info">En Observación</strong>
+                        </li>
+                        <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
+                            <span>Protocolo Activo:</span>
+                            <strong>Fase 1 de Prueba</strong>
                         </li>
                     </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-    <main class="container-fluid my-4">
-        <div class="row g-4">
 
-
-            <div class="col-lg-7 col-md-12">
-
-                <div class="card card-personaje mb-3">
-                    <div class="row g-0 align-items-center">
-                        <div class="col-md-4 col-4 container-gif">
-                            <img src="imagenes/thomasGIF.gif" class="gif-personaje" alt="thomas">
-                        </div>
-                        <div class="col-md-8 col-8">
-                            <div class="card-body">
-                                <h5 class="card-title">Thomas</h5>
-                                <p class="card-text">Thomas es el protagonista de Correr o Morir. Despierta en el Área
-                                    sin recordar su pasado y comienza a buscar respuestas junto a los demás habitantes.
-                                    Es curioso, valiente, impulsivo y tiene una fuerte necesidad de proteger a sus
-                                    amigos.</p>
-                                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card card-personaje mb-3">
-                    <div class="row g-0 align-items-center">
-                        <div class="col-md-4 col-4 container-gif">
-                            <img src="imagenes/newtGIF.gif" class="gif-personaje" alt="newt">
-                        </div>
-                        <div class="col-md-8 col-8">
-                            <div class="card-body">
-                                <h5 class="card-title">Newt</h5>
-                                <p class="card-text">Newt es uno de los líderes del Área y uno de los amigos más
-                                    cercanos de Thomas. Es responsable, comprensivo y protector con los demás
-                                    habitantes. Su relación con Thomas y Minho es especialmente importante.</p>
-                                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card card-personaje mb-3">
-                    <div class="row g-0 align-items-center">
-                        <div class="col-md-4 col-4 container-gif">
-                            <img src="imagenes/minhoGIF.gif" class="gif-personaje" alt="minho">
-                        </div>
-                        <div class="col-md-8 col-8">
-                            <div class="card-body">
-                                <h5 class="card-title">Minho</h5>
-                                <p class="card-text">Minho es el encargado de los corredores del Área y uno de los
-                                    personajes más habilidosos para explorar el Laberinto. Es rápido, decidido y tiene
-                                    una personalidad sarcástica, aunque demuestra una gran lealtad hacia sus amigos.</p>
-                                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card card-personaje mb-3">
-                    <div class="row g-0 align-items-center">
-                        <div class="col-md-4 col-4 container-gif">
-                            <img src="imagenes/teresaGIF.gif" class="gif-personaje" alt="teresa">
-                        </div>
-                        <div class="col-md-8 col-8">
-                            <div class="card-body">
-                                <h5 class="card-title">Teresa Agnes</h5>
-                                <p class="card-text">Teresa es la primera chica que llega al Área y tiene una conexión
-                                    especial con Thomas. Es inteligente y tiene conocimientos relacionados con CRUEL y
-                                    los experimentos que rodean a los protagonistas.</p>
-                                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-                            </div>
-                        </div>
-                    </div>
+                    <blockquote class="blockquote-tmr mt-4 p-3">
+                        <p class="mb-1 fst-italic">"Si no estás asustado, no eres humano. No nos detendremos hasta
+                            encontrar una salida."</p>
+                        <footer class="blockquote-footer text-muted mt-1">Alby / Thomas</footer>
+                    </blockquote>
                 </div>
 
             </div>
+        </div>
 
-            <div class="col-lg-5 col-md-12">
-                <div class="panel-distopico p-4 text-light">
+        <section class="seccion-inferior mt-5 pt-4 border-top border-secondary text-light">
+            <div class="row text-center mb-4">
+                <div class="col-12">
+                    <h3 class="text-uppercase tracking-wider">ARCHIVOS DE CRUEL</h3>
+                    <p class="text-muted small">Documentación de las pruebas y literatura complementaria</p>
+                </div>
+            </div>
 
-                    <div class="panel-header mb-3 pb-2 border-bottom border-secondary">
-                        <span class="badge bg-warning text-dark mb-2">REGISTRO DE CRUEL</span>
-                        <h3 class="m-0 text-uppercase">MONITOR DEL LABERINTO</h3>
-                        <small class="text-muted">Terminal de Control - Sector del Área</small>
-                    </div>
-
-                    <div class="panel-body">
-                        <p class="small text-secondary">Estado en tiempo real de la sección Alpha, corredores y
-                            actividad de Penitentes.</p>
-
-
-                        <div class="alerta-tmr p-3 mb-3">
-                            <h6 class="text-warning font-monospace fw-bold m-0">ALERTA: CIERRE DE PUERTAS</h6>
-                            <small>Las puertas del Laberinto se cerrarán al anochecer. Todos los Corredores deben
-                                regresar inmediatamente.</small>
-                        </div>
-
-
-                        <h6 class="text-uppercase text-muted border-bottom border-secondary pb-1 mt-4 mb-2 small">
-                            Estatus de Sectores</h6>
-                        <ul class="list-unstyled agenda-list">
-                            <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
-                                <span>El Área (The Glade):</span>
-                                <strong class="text-success">Zona Segura</strong>
-                            </li>
-                            <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
-                                <span>Sección 7 del Laberinto:</span>
-                                <strong class="text-danger">Abierta / Penitentes Activos</strong>
-                            </li>
-                            <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
-                                <span>Sujeto A2 (Thomas):</span>
-                                <strong class="text-info">En Observación</strong>
-                            </li>
-                            <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
-                                <span>Protocolo Activo:</span>
-                                <strong>Fase 1 de Prueba</strong>
-                            </li>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card-info-inferior p-3 rounded h-100">
+                        <h5 class="text-danger border-bottom border-secondary pb-2">Trilogía Principal</h5>
+                        <ul class="list-unstyled small mt-3">
+                            <li class="py-1"><strong>Libro 1:</strong> Correr o Morir (The Maze Runner)</li>
+                            <li class="py-1"><strong>Libro 2:</strong> Prueba de Fuego (The Scorch Trials)</li>
+                            <li class="py-1"><strong>Libro 3:</strong> La Cura Mortal (The Death Cure)</li>
                         </ul>
-
-
-                        <blockquote class="blockquote-tmr mt-4 p-3">
-                            <p class="mb-1 fst-italic">"Si no estás asustado, no eres humano. No nos detendremos hasta
-                                encontrar una salida."</p>
-                            <footer class="blockquote-footer text-muted mt-1">Alby / Thomas</footer>
-                        </blockquote>
                     </div>
+                </div>
 
+                <div class="col-md-4">
+                    <div class="card-info-inferior p-3 rounded h-100">
+                        <h5 class="text-warning border-bottom border-secondary pb-2">Precuelas y Secuelas</h5>
+                        <ul class="list-unstyled small mt-3">
+                            <li class="py-1"><strong>Precuelas:</strong> Virus Letal y Código CRUEL</li>
+                            <li class="py-1"><strong>Historia Corta:</strong> El Enclave de las Manivelas</li>
+                            <li class="py-1"><strong>Secuelas:</strong> The Maze Cutter y The God Head</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card-info-inferior p-3 rounded h-100">
+                        <h5 class="text-info border-bottom border-secondary pb-2">Trilogía de Cine</h5>
+                        <ul class="list-unstyled small mt-3">
+                            <li class="py-1">Maze Runner: Correr o Morir (2014)</li>
+                            <li class="py-1">Maze Runner: Prueba de Fuego (2015)</li>
+                            <li class="py-1">Maze Runner: La Cura Mortal (2018)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <h4 class="text-uppercase my-3">El Corredor del Laberinto</h4>
+
+        <div class="accordion mb-4" id="accordionMazeRunner">
+
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingMROne">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseMROne" aria-expanded="false" aria-controls="collapseMROne">
+                        ¿Cuál es el orden de lectura de la saga?
+                    </button>
+                </h2>
+                <div id="collapseMROne" class="accordion-collapse collapse" aria-labelledby="headingMROne"
+                    data-bs-parent="#accordionMazeRunner">
+                    <div class="accordion-body">
+                        <strong>Orden por publicación:</strong> La trilogía principal primero (<em>Correr o
+                            Morir</em>, <em>Prueba de Fuego</em>, <em>La Cura Mortal</em>) y posteriormente las
+                        precuelas (<em>Virus Letal</em> y <em>Código CRUEL</em>).
+                    </div>
                 </div>
             </div>
 
-            <section class="seccion-inferior mt-5 pt-4 border-top border-secondary text-light">
-                <div class="row text-center mb-4">
-                    <div class="col-12">
-                        <h3 class="text-uppercase tracking-wider">ARCHIVOS DE CRUEL</h3>
-                        <p class="text-muted small">Documentación de las pruebas y literatura complementaria</p>
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingMRTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseMRTwo" aria-expanded="false" aria-controls="collapseMRTwo">
+                        ¿Quién es el personaje más valorado?
+                    </button>
+                </h2>
+                <div id="collapseMRTwo" class="accordion-collapse collapse" aria-labelledby="headingMRTwo"
+                    data-bs-parent="#accordionMazeRunner">
+                    <div class="accordion-body">
+                        <strong>El favorito:</strong> <em>Newt</em>, querido por la comunidad por su rol de
+                        mediador, su sensatez dentro del Área y su incondicional lealtad a Thomas.
                     </div>
                 </div>
-
-                <div class="row g-4">
-                    <div class="col-md-4">
-                        <div class="card-info-inferior p-3 rounded h-100">
-                            <h5 class="text-danger border-bottom border-secondary pb-2">📚 Trilogía Principal</h5>
-                            <ul class="list-unstyled small mt-3">
-                                <li class="py-1">• <strong>Libro 1:</strong> Correr o Morir (The Maze Runner)</li>
-                                <li class="py-1">• <strong>Libro 2:</strong> Prueba de Fuego (The Scorch Trials)</li>
-                                <li class="py-1">• <strong>Libro 3:</strong> La Cura Mortal (The Death Cure)</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4">
-                        <div class="card-info-inferior p-3 rounded h-100">
-                            <h5 class="text-warning border-bottom border-secondary pb-2">📖 Precuelas y Secuelas</h5>
-                            <ul class="list-unstyled small mt-3">
-                                <li class="py-1">• <strong>Precuelas:</strong> Virus Letal & Código CRUEL</li>
-                                <li class="py-1">• <strong>Historia Corta:</strong> El Enclave de las Manivelas</li>
-                                <li class="py-1">• <strong>Secuelas:</strong> The Maze Cutter & The God Head</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="col-md-4">
-                        <div class="card-info-inferior p-3 rounded h-100">
-                            <h5 class="text-info border-bottom border-secondary pb-2">🎬 Trilogía de Cine</h5>
-                            <ul class="list-unstyled small mt-3">
-                                <li class="py-1">• Maze Runner: Correr o Morir (2014)</li>
-                                <li class="py-1">• Maze Runner: Prueba de Fuego (2015)</li>
-                                <li class="py-1">• Maze Runner: La Cura Mortal (2018)</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <h4 class="text-uppercase my-3">🏃 El Corredor del Laberinto</h4>
-            <div class="accordion mb-4" id="accordionMazeRunner">
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMROne">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseMROne" aria-expanded="false" aria-controls="collapseMROne">
-                            📚 ¿Cuál es el orden de lectura de la saga?
-                        </button>
-                    </h2>
-                    <div id="collapseMROne" class="accordion-collapse collapse" aria-labelledby="headingMROne"
-                        data-bs-parent="#accordionMazeRunner">
-                        <div class="accordion-body">
-                            <strong>Orden por publicación:</strong> La trilogía principal primero (<em>Correr o
-                                Morir</em>, <em>Prueba de Fuego</em>, <em>La Cura Mortal</em>) y posteriormente las
-                            precuelas (<em>Virus Letal</em> y <em>Código CRUEL</em>).
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMRTwo">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseMRTwo" aria-expanded="false" aria-controls="collapseMRTwo">
-                            ⭐ ¿Quién es el personaje más valorado?
-                        </button>
-                    </h2>
-                    <div id="collapseMRTwo" class="accordion-collapse collapse" aria-labelledby="headingMRTwo"
-                        data-bs-parent="#accordionMazeRunner">
-                        <div class="accordion-body">
-                            <strong>El favorito:</strong> <em>Newt</em>, querido por la comunidad por su rol de
-                            mediador, su sensatez dentro del Área y su incondicional lealtad a Thomas.
-                        </div>
-                    </div>
-                </div>
-
-                <div class="accordion-item">
-                    <h2 class="accordion-header" id="headingMRThree">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                            data-bs-target="#collapseMRThree" aria-expanded="false" aria-controls="collapseMRThree">
-                            ¿Cuál es el momento más recordado?
-                        </button>
-                    </h2>
-                    <div id="collapseMRThree" class="accordion-collapse collapse" aria-labelledby="headingMRThree"
-                        data-bs-parent="#accordionMazeRunner">
-                        <div class="accordion-body">
-                            <strong>Escena cumbre:</strong> Cuando Thomas ingresa al Laberinto justo antes de que las
-                            puertas de piedra se cierren para salvar la vida de Alby y Minho.
-                        </div>
-                    </div>
-                </div>
-
             </div>
 
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingMRThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseMRThree" aria-expanded="false" aria-controls="collapseMRThree">
+                        ¿Cuál es el momento más recordado?
+                    </button>
+                </h2>
+                <div id="collapseMRThree" class="accordion-collapse collapse" aria-labelledby="headingMRThree"
+                    data-bs-parent="#accordionMazeRunner">
+                    <div class="accordion-body">
+                        <strong>Escena cumbre:</strong> Cuando Thomas ingresa al Laberinto justo antes de que las
+                        puertas de piedra se cierren para salvar la vida de Alby y Minho.
+                    </div>
+                </div>
+            </div>
 
+        </div>
 
+    </div>
+</main>
 
-            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-                integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-                crossorigin="anonymous"></script>
+{% endblock %}
 
-
-            <script src="recursos/script.js"></script>
-</body>
-
+{% block scripts %}
+<script src="{% static 'app1/recursos/script.js' %}"></script>
+{% endblock %}
 
 </html>

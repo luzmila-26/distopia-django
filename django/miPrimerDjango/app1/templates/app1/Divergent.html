@@ -1,303 +1,278 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends 'app1/base.html' %}
+{% load static %}
 
-<head>
-  <meta charset="UTF-8">
+{% block titulo %}Divergent | Archivo Central{% endblock %}
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-budle.min.css" />
-  <link href=" https://unkg.com/boxicons@2.1.4/css/boxicons.min.css">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-  <title>Dystopian World</title>
+{% block clase_body %}body-5{% endblock %}
 
-</head>
-<html>
+{% block estilos %}
+<link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
+{% endblock %}
 
-<body class="body-5">
-  <header id="inicio">
-    <nav class="navbar-5 navbar navbar-expand-lg navbar-light ">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="index.html">ARCHIVO CENTRAL | 🗁</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
-          aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navbarNavDropdown">
-          <ul class="navbar-nav">
-            <li class="nav-item">
-              <a class="nav-link active" aria-current="page" href="index.html">Home 🏠︎</a>
+{% block navegacion %}
+<header id="inicio">
+  <nav class="navbar-5 navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid">
+
+      <a class="navbar-brand" href="{% url 'inicio' %}">
+        ARCHIVO CENTRAL | 🗁
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown"
+        aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav">
+
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="{% url 'inicio' %}">
+              Home 🏠︎
+            </a>
+          </li>
+
+
+
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+{% endblock %}
+
+{% block contenido %}
+
+<main class="container-fluid my-4">
+  <div class="row g-4">
+
+    <div class="col-lg-7 col-md-12">
+      <div class="card card-personaje mb-3">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4 col-4 container-gif">
+            <img src="{% static 'app1/imagenes/TrisGIF.gif' %}" class="gif-personaje" alt="tris">
+          </div>
+          <div class="col-md-8 col-8">
+            <div class="card-body">
+              <h5 class="card-title">Beatrice “Tris” Prior</h5>
+              <p class="card-text">Tris Prior es la protagonista de Divergente. Nace en Abnegación, pero decide unirse
+                a Osadía. Descubre que es divergente, lo que la convierte en una persona especialmente importante
+                dentro del conflicto entre las facciones.</p>
+              <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card card-personaje mb-3">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4 col-4 container-gif">
+            <img src="{% static 'app1/imagenes/cuatroGIF.gif' %}" class="gif-personaje" alt="Cuatro">
+          </div>
+          <div class="col-md-8 col-8">
+            <div class="card-body">
+              <h5 class="card-title">Tobias “Four” Eaton</h5>
+              <p class="card-text">Tobias Eaton, conocido como Four, es uno de los instructores de Osadía y el interés
+                amoroso de Tris. Es reservado, inteligente, habilidoso y posee una relación complicada con su pasado y
+                su familia.</p>
+              <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card card-personaje mb-3">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4 col-4 container-gif">
+            <img src="{% static 'app1/imagenes/Caleb Prior.jpg' %}" class="gif-personaje" alt="caleb">
+          </div>
+          <div class="col-md-8 col-8">
+            <div class="card-body">
+              <h5 class="card-title">Caleb Prior</h5>
+              <p class="card-text">Caleb Prior es el hermano de Tris. Es inteligente y estudia dentro de Erudición.
+                Aunque al principio mantiene una relación cercana con su hermana, sus decisiones generan conflictos
+                entre ambos.</p>
+              <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-personaje mb-3">
+        <div class="row g-0 align-items-center">
+          <div class="col-md-4 col-4 container-gif">
+            <img src="{% static 'app1/imagenes/peterGIF.gif' %}" class="gif-personaje" alt="peter">
+          </div>
+          <div class="col-md-8 col-8">
+            <div class="card-body">
+              <h5 class="card-title">Peter Hayes</h5>
+              <p class="card-text">Peter Hayes es miembro de Osadía y uno de los rivales de Tris. Es competitivo,
+                ambicioso y manipulador, y durante buena parte de la historia funciona como antagonista.</p>
+              <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="col-lg-5 col-md-12">
+      <div class="panel-distopico p-4 text-light panel-divergent">
+
+        <div class="panel-header mb-3 pb-2 border-bottom border-secondary">
+          <span class="badge bg-erudite mb-2">SISTEMA DE FACCIONES</span>
+          <h3 class="m-0 text-uppercase">MONITOR DE APTITUD</h3>
+          <small class="text-muted">Registro Central de Iniciados - Sector Chicago</small>
+        </div>
+
+        <div class="panel-body">
+          <p class="small text-secondary">Informe de simulaciones, estatus de las facciones y alertas de divergencia
+            detectadas.</p>
+
+          <div class="alerta-divergent p-3 mb-3">
+            <h6 class="text-osadia font-monospace fw-bold m-0">ALERTA: ANOMALÍA EN SIMULACIÓN</h6>
+            <small>Protocolo de contingencia activado. Múltiples aptitudes detectadas en Sujeto 81 (Tris). Posible
+              Divergente.</small>
+          </div>
+
+          <h6 class="text-uppercase text-muted border-bottom border-secondary pb-1 mt-4 mb-2 small">Estado de las
+            Facciones</h6>
+
+          <ul class="list-unstyled agenda-list">
+            <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
+              <span>Osadía (Dauntless):</span>
+              <strong class="text-osadia">Entrenamiento Activo / Guardias de la Valla</strong>
             </li>
-
-            <li class="nav-item dropdown">
-              <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
-                data-bs-toggle="dropdown" aria-expanded="false">
-                Cambia de Tema
-              </a>
-              <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                <li><a class="dropdown-item" href="#">
-                    <button id="theme-toggle" class="btn btn-outline-light btn-sm ms-2">
-                      Modo Oscuro
-                    </button></a>
-                </li>
-
-
-              </ul>
+            <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
+              <span>Erudición (Erudite):</span>
+              <strong class="text-erudite">Desarrollando Sueros / Control</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
+              <span>Abnegación (Abnegation):</span>
+              <strong class="text-secondary">Liderazgo Político / Bajo Asedio</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
+              <span>Sujeto A4 (Cuatro):</span>
+              <strong class="text-info">Instructor / En Observación</strong>
+            </li>
+            <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
+              <span>Protocolo Activo:</span>
+              <strong>Facción antes que Sangre</strong>
             </li>
           </ul>
+
+          <blockquote class="blockquote-divergent mt-4 p-3">
+            <p class="mb-1 fst-italic">"No quiero ser una sola cosa. Quiero ser valiente, desinteresada, inteligente,
+              honesta y amable."</p>
+            <footer class="blockquote-footer text-muted mt-1">Beatrice (Tris)</footer>
+          </blockquote>
         </div>
       </div>
-    </nav>
-  </header>
-  <main class="container-fluid my-4">
-    <div class="row g-4">
-
-
-      <div class="col-lg-7 col-md-12">
-
-
-        <div class="card card-personaje mb-3">
-          <div class="row g-0 align-items-center">
-            <div class="col-md-4 col-4 container-gif">
-              <img src="imagenes/TrisGIF.gif" class="gif-personaje" alt="tris">
-            </div>
-            <div class="col-md-8 col-8">
-              <div class="card-body">
-                <h5 class="card-title">Beatrice “Tris” Prior</h5>
-                <p class="card-text">Tris Prior es la protagonista de Divergente. Nace en Abnegación, pero decide unirse
-                  a Osadía. Descubre que es divergente, lo que la convierte en una persona especialmente importante
-                  dentro del conflicto entre las facciones.</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-              </div>
-            </div>
-          </div>
+    </div>
+    <section class="seccion-inferior mt-5 pt-4 border-top border-secondary text-light">
+      <div class="row text-center mb-4">
+        <div class="col-12">
+          <h3 class="text-uppercase tracking-wider">ARCHIVO DE FACCIONES</h3>
+          <p class="text-muted small">Colección literaria y adaptaciones en cine</p>
         </div>
-
-
-        <div class="card card-personaje mb-3">
-          <div class="row g-0 align-items-center">
-            <div class="col-md-4 col-4 container-gif">
-              <img src="imagenes/cuatroGIF.gif" class="gif-personaje" alt="Cuatro">
-            </div>
-            <div class="col-md-8 col-8">
-              <div class="card-body">
-                <h5 class="card-title">Tobias “Four” Eaton</h5>
-                <p class="card-text">Tobias Eaton, conocido como Four, es uno de los instructores de Osadía y el interés
-                  amoroso de Tris. Es reservado, inteligente, habilidoso y posee una relación complicada con su pasado y
-                  su familia.</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="card card-personaje mb-3">
-          <div class="row g-0 align-items-center">
-            <div class="col-md-4 col-4 container-gif">
-              <img src="imagenes/Caleb Prior.jpg" class="gif-personaje" alt="caleb">
-            </div>
-            <div class="col-md-8 col-8">
-              <div class="card-body">
-                <h5 class="card-title">Caleb Prior</h5>
-                <p class="card-text">Caleb Prior es el hermano de Tris. Es inteligente y estudia dentro de Erudición.
-                  Aunque al principio mantiene una relación cercana con su hermana, sus decisiones generan conflictos
-                  entre ambos.</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="card card-personaje mb-3">
-          <div class="row g-0 align-items-center">
-            <div class="col-md-4 col-4 container-gif">
-              <img src="imagenes/peterGIF.gif" class="gif-personaje" alt="peter">
-            </div>
-            <div class="col-md-8 col-8">
-              <div class="card-body">
-                <h5 class="card-title">Peter Hayes</h5>
-                <p class="card-text">Peter Hayes es miembro de Osadía y uno de los rivales de Tris. Es competitivo,
-                  ambicioso y manipulador, y durante buena parte de la historia funciona como antagonista.</p>
-                <p class="card-text"><small class="text-muted">Last updated 3 mins ago</small></p>
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
 
-      <div class="col-lg-5 col-md-12">
-        <div class="panel-distopico p-4 text-light panel-divergent">
-
-
-          <div class="panel-header mb-3 pb-2 border-bottom border-secondary">
-            <span class="badge bg-erudite mb-2">SISTEMA DE FACCIONES</span>
-            <h3 class="m-0 text-uppercase">MONITOR DE APTITUD</h3>
-            <small class="text-muted">Registro Central de Iniciados - Sector Chicago</small>
-          </div>
-
-          <div class="panel-body">
-            <p class="small text-secondary">Informe de simulaciones, estatus de las facciones y alertas de divergencia
-              detectadas.</p>
-
-
-            <div class="alerta-divergent p-3 mb-3">
-              <h6 class="text-osadia font-monospace fw-bold m-0">ALERTA: ANOMALÍA EN SIMULACIÓN</h6>
-              <small>Protocolo de contingencia activado. Múltiples aptitudes detectadas en Sujeto 81 (Tris). Posible
-                Divergente.</small>
-            </div>
-
-            <h6 class="text-uppercase text-muted border-bottom border-secondary pb-1 mt-4 mb-2 small">Estado de las
-              Facciones</h6>
-            <ul class="list-unstyled agenda-list">
-              <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
-                <span>Osadía (Dauntless):</span>
-                <strong class="text-osadia">Entrenamiento Activo / Guardias de la Valla</strong>
-              </li>
-              <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
-                <span>Erudición (Erudite):</span>
-                <strong class="text-erudite">Desarrollando Sueros / Control</strong>
-              </li>
-              <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
-                <span>Abnegación (Abnegation):</span>
-                <strong class="text-secondary">Liderazgo Político / Bajo Asedio</strong>
-              </li>
-              <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
-                <span>Sujeto A4 (Cuatro):</span>
-                <strong class="text-info">Instructor / En Observación</strong>
-              </li>
-              <li class="d-flex justify-content-between py-2 border-bottom border-secondary">
-                <span>Protocolo Activo:</span>
-                <strong>Facción antes que Sangre</strong>
-              </li>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card-info-inferior p-3 rounded h-100">
+            <h5 class="text-danger border-bottom border-secondary pb-2"> Trilogía de Libros</h5>
+            <ul class="list-unstyled small mt-3">
+              <li class="py-1">• <strong>Libro 1:</strong> Divergente (2011)</li>
+              <li class="py-1">• <strong>Libro 2:</strong> Insurgente (2012)</li>
+              <li class="py-1">• <strong>Libro 3:</strong> Leal / Allegiant (2013)</li>
             </ul>
-
-
-            <blockquote class="blockquote-divergent mt-4 p-3">
-              <p class="mb-1 fst-italic">"No quiero ser una sola cosa. Quiero ser valiente, desinteresada, inteligente,
-                honesta y amable."</p>
-              <footer class="blockquote-footer text-muted mt-1">Beatrice (Tris)</footer>
-            </blockquote>
           </div>
+        </div>
 
+        <div class="col-md-4">
+          <div class="card-info-inferior p-3 rounded h-100">
+            <h5 class="text-warning border-bottom border-secondary pb-2"> Historias Extras</h5>
+            <ul class="list-unstyled small mt-3">
+              <li class="py-1">• <strong>Libro:</strong> Cuatro (Four: A Divergent Collection)</li>
+              <li class="py-1">• <strong>Epílogo:</strong> We Can Be Mended</li>
+              <li class="py-1">• Historias breves de iniciación</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card-info-inferior p-3 rounded h-100">
+            <h5 class="text-info border-bottom border-secondary pb-2"> Adaptaciones Cine</h5>
+            <ul class="list-unstyled small mt-3">
+              <li class="py-1">• Divergente (2014)</li>
+              <li class="py-1">• Insurgente (2015)</li>
+              <li class="py-1">• Leal / Allegiant (2016)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h4 class="text-uppercase my-3">Divergente</h4>
+
+    <div class="accordion mb-4" id="accordionDivergent">
+
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingDIVOne">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseDIVOne" aria-expanded="false" aria-controls="collapseDIVOne">
+            ¿Cuál es el orden de lectura de las facciones?
+          </button>
+        </h2>
+        <div id="collapseDIVOne" class="accordion-collapse collapse" aria-labelledby="headingDIVOne"
+          data-bs-parent="#accordionDivergent">
+          <div class="accordion-body">
+            <strong>Orden de los libros:</strong> Trilogía central (<em>Divergente</em>, <em>Insurgente</em>,
+            <em>Leal</em>) seguida por el libro complementario <em>Cuatro</em>.
+          </div>
         </div>
       </div>
 
-
-      <section class="seccion-inferior mt-5 pt-4 border-top border-secondary text-light">
-        <div class="row text-center mb-4">
-          <div class="col-12">
-            <h3 class="text-uppercase tracking-wider">ARCHIVO DE FACCIONES</h3>
-            <p class="text-muted small">Colección literaria y adaptaciones en cine</p>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingDIVTwo">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseDIVTwo" aria-expanded="false" aria-controls="collapseDIVTwo">
+            ¿Quiénes son los personajes más destacados?
+          </button>
+        </h2>
+        <div id="collapseDIVTwo" class="accordion-collapse collapse" aria-labelledby="headingDIVTwo"
+          data-bs-parent="#accordionDivergent">
+          <div class="accordion-body">
+            <strong>Los preferidos:</strong> <em>Tris Prior</em> por su valentía al romper los esquemas de las
+            facciones y <em>Tobias 'Cuatro' Eaton</em> por su fortaleza e intuición.
           </div>
         </div>
+      </div>
 
-        <div class="row g-4">
-          <div class="col-md-4">
-            <div class="card-info-inferior p-3 rounded h-100">
-              <h5 class="text-danger border-bottom border-secondary pb-2">📚 Trilogía de Libros</h5>
-              <ul class="list-unstyled small mt-3">
-                <li class="py-1">• <strong>Libro 1:</strong> Divergente (2011)</li>
-                <li class="py-1">• <strong>Libro 2:</strong> Insurgente (2012)</li>
-                <li class="py-1">• <strong>Libro 3:</strong> Leal / Allegiant (2013)</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card-info-inferior p-3 rounded h-100">
-              <h5 class="text-warning border-bottom border-secondary pb-2">📖 Historias Extras</h5>
-              <ul class="list-unstyled small mt-3">
-                <li class="py-1">• <strong>Libro:</strong> Cuatro (Four: A Divergent Collection)</li>
-                <li class="py-1">• <strong>Epílogo:</strong> We Can Be Mended</li>
-                <li class="py-1">• Historias breves de iniciación</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="col-md-4">
-            <div class="card-info-inferior p-3 rounded h-100">
-              <h5 class="text-info border-bottom border-secondary pb-2">🎬 Adaptaciones Cine</h5>
-              <ul class="list-unstyled small mt-3">
-                <li class="py-1">• Divergente (2014)</li>
-                <li class="py-1">• Insurgente (2015)</li>
-                <li class="py-1">• Leal / Allegiant (2016)</li>
-              </ul>
-            </div>
+      <div class="accordion-item">
+        <h2 class="accordion-header" id="headingDIVThree">
+          <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+            data-bs-target="#collapseDIVThree" aria-expanded="false" aria-controls="collapseDIVThree">
+            ¿Cuál es el momento más icónico?
+          </button>
+        </h2>
+        <div id="collapseDIVThree" class="accordion-collapse collapse" aria-labelledby="headingDIVThree"
+          data-bs-parent="#accordionDivergent">
+          <div class="accordion-body">
+            <strong>Escena cumbre:</strong> El Día de la Elección, cuando Tris toma la decisión de abandonar
+            Abnegación y unirse a Osadía.
           </div>
         </div>
-      </section>
-      <h4 class="text-uppercase my-3"> Divergente</h4>
-      <div class="accordion mb-4" id="accordionDivergent">
+      </div>
 
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="headingDIVOne">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-              data-bs-target="#collapseDIVOne" aria-expanded="false" aria-controls="collapseDIVOne">
-              ¿Cuál es el orden de lectura de las facciones?
-            </button>
-          </h2>
-          <div id="collapseDIVOne" class="accordion-collapse collapse" aria-labelledby="headingDIVOne"
-            data-bs-parent="#accordionDivergent">
-            <div class="accordion-body">
-              <strong>Orden de los libros:</strong> Trilogía central (<em>Divergente</em>, <em>Insurgente</em>,
-              <em>Leal</em>) seguida por el libro complementario <em>Cuatro</em>.
-            </div>
-          </div>
-        </div>
+    </div>
+  </div>
+</main>
 
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="headingDIVTwo">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-              data-bs-target="#collapseDIVTwo" aria-expanded="false" aria-controls="collapseDIVTwo">
-              ¿Quiénes son los personajes más destacados?
-            </button>
-          </h2>
-          <div id="collapseDIVTwo" class="accordion-collapse collapse" aria-labelledby="headingDIVTwo"
-            data-bs-parent="#accordionDivergent">
-            <div class="accordion-body">
-              <strong>Los preferidos:</strong> <em>Tris Prior</em> por su valentía al romper los esquemas de las
-              facciones y <em>Tobias 'Cuatro' Eaton</em> por su fortaleza e intuición.
-            </div>
-          </div>
-        </div>
+</main>
 
-        <div class="accordion-item">
-          <h2 class="accordion-header" id="headingDIVThree">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-              data-bs-target="#collapseDIVThree" aria-expanded="false" aria-controls="collapseDIVThree">
-              ¿Cuál es el momento más icónico?
-            </button>
-          </h2>
-          <div id="collapseDIVThree" class="accordion-collapse collapse" aria-labelledby="headingDIVThree"
-            data-bs-parent="#accordionDivergent">
-            <div class="accordion-body">
-              <strong>Escena cumbre:</strong> El Día de la Elección, cuando Tris decide cortarse la mano y dejar caer su
-              sangre sobre las brasas de Osadía, abandonando Abnegación.
-            </div>
-          </div>
-        </div>
+{% endblock %}
 
-      </div>F
-
-
-
-
-  </main>
-
-
-
-
-
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-    crossorigin="anonymous"></script>
-  <script src="recursos/script.js"></script>
-</body>
-
+{% block scripts %}
+<script src="{% static 'app1/recursos/script.js' %}"></script>
+{% endblock %}
 
 </html>

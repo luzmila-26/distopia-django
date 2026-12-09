@@ -1,115 +1,57 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="es">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% extends 'app1/base.html' %}
 
-    <link rel="stylesheet" href="{% static 'app1/css/style.css' %}">
-    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css" />
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+{% block titulo %}Iniciar sesión | Archivo Central{% endblock %}
 
-    <title>Iniciar sesión</title>
-</head>
+{% block clase_body %}body-6{% endblock %}
 
-<body class="body-6">
+{% block contenido %}
 
-    <header id="inicio">
-        <nav class="navbar-6 navbar navbar-expand-lg navbar-light">
-            <div class="container-fluid">
+<div class="container py-5">
 
-                <a class="navbar-brand" href="{% url 'inicio' %}">
-                    ARCHIVO CENTRAL | 🗁
-                </a>
+    <h1>Iniciar sesión</h1>
 
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+    <p>Ingresá a tu cuenta para acceder a tus favoritos.</p>
 
-                <div class="collapse navbar-collapse" id="navbarNavDropdown">
-                    <ul class="navbar-nav">
-                        <li class="nav-item">
-                            <a class="nav-link active" href="{% url 'inicio' %}">
-                                Home 🏠︎
-                            </a>
-                        </li>
+    {% include 'app1/componentes/mensajes.html' %}
 
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
-                                data-bs-toggle="dropdown" aria-expanded="false">
-                                Cambia de Tema
-                            </a>
-
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
-                                <li>
-                                    <a class="dropdown-item" href="#">
-                                        <button id="theme-toggle" class="btn btn-outline-light btn-sm ms-2">
-                                            Modo Oscuro
-                                        </button>
-                                    </a>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <div class="container-portada">
-        <img class="img-portada" src="{% static 'app1/imagenes/portadaARCHIVO.png' %}" alt="Portada Archivo Central">
-    </div>
-
-    <hr>
-    <br>
-
-    <form id="login-form" class="px-4 py-3" method="POST" action="{% url 'iniciar_sesion' %}" autocomplete="off">
-
+    <form method="POST" action="{% url 'iniciar_sesion' %}">
         {% csrf_token %}
 
-        {% if messages %}
-        {% for mensaje in messages %}
-        <div class="alert alert-danger" role="alert">
-            {{ mensaje }}
-        </div>
-        {% endfor %}
-        {% endif %}
-
         <div class="mb-3">
-            <label for="username" class="form-label">
-                Nombre de usuario
-            </label>
+            <label for="username" class="form-label">Usuario</label>
 
-            <input type="text" class="form-control" id="username" name="username" placeholder="Ingresá tu usuario"
-                required>
+            <input
+                type="text"
+                class="form-control"
+                id="username"
+                name="username"
+                required
+            >
         </div>
 
         <div class="mb-3">
-            <label for="password" class="form-label">
-                Contraseña
-            </label>
+            <label for="password" class="form-label">Contraseña</label>
 
-            <input type="password" class="form-control" id="password" name="password" placeholder="Contraseña" required>
+            <input
+                type="password"
+                class="form-control"
+                id="password"
+                name="password"
+                required
+            >
         </div>
 
-        <button type="submit" btn btn-outline-light px-4 py-2>
+        <button type="submit" class="btn btn-primary">
             Iniciar sesión
         </button>
-
-        <p class="mt-3">
-            ¿Todavía no tenés una cuenta?
-            <a href="{% url 'registrarme' %}">Crear una cuenta</a>
-        </p>
-
     </form>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="{% static 'app1/recursos/script.js' %}"></script>
+    <p class="mt-3">
+        ¿Todavía no tenés cuenta?
+        <a href="{% url 'registrarme' %}">Registrate</a>
+    </p>
 
-</body>
+</div>
 
-</html>
+{% endblock %}
