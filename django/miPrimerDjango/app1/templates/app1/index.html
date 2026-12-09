@@ -15,71 +15,106 @@
     <title>Dystopian World</title>
 
 </head>
+<script>
+    setTimeout(function () {
+        document.querySelectorAll('.cartel-bienvenida').forEach(function (cartel) {
+            const alerta = bootstrap.Alert.getOrCreateInstance(cartel);
+            alerta.close();
+        });
+    }, 4000);
+</script>
 
 <body class="bodyy">
+
 
     <header id="inicio">
         <nav class="navbar navbar-expand-lg navbar-light">
             <div class="container-fluid">
-                <a class="navbar-brand" href="{% url 'inicio' %}">ARCHIVO CENTRAL | 🗁</a>
+
+                <a class="navbar-brand" href="{% url 'inicio' %}">
+                    ARCHIVO CENTRAL | 🗁
+                </a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                     data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
-                    aria-label="Toggle navigation">
+                    aria-label="Abrir menú">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarNavDropdown">
                     <ul class="navbar-nav">
+
                         <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="{% url 'inicio' %}">Home 🏠︎</a>
+                            <a class="nav-link" href="{% url 'inicio' %}">Inicio 🏠</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link mi-boton" href="#seccion-personajes">Más ArtÍculos 𖠋</a>
-
+                            <a class="nav-link" href="#seccion-personajes">Más artículos</a>
                         </li>
+
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'lista_personajes' %}">
-                                Personajes
-                            </a>
+                            <a class="nav-link" href="{% url 'lista_personajes' %}">Personajes</a>
                         </li>
 
+                        {% if user.is_authenticated %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'favoritos' %}">Mis favoritos ♡</a>
-                            <a class="nav-link" href="{% url 'lista_resenas' %}">
-                                Reseñas
-                            </a>
-
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'lista_resenas' %}">Mis reseñas</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'cerrar_sesion' %}">Cerrar sesión</a>
+                        </li>
+                        {% else %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'registrarme' %}">Registrarse</a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'iniciar_sesion' %}">Iniciar sesión</a>
+                        </li>
+                        {% endif %}
+
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" role="button"
                                 data-bs-toggle="dropdown" aria-expanded="false">
-                                Cambia de Tema
+                                Cambia de tema
                             </a>
 
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink">
+                            <ul class="dropdown-menu">
                                 <li>
-                                    <a class="dropdown-item" href="#">
-                                        <button id="theme-toggle" class="btn btn-outline-light btn-sm ms-2">
-                                            Modo Oscuro
-                                        </button>
-                                    </a>
+                                    <button id="theme-toggle" class="btn btn-outline-light btn-sm ms-2">
+                                        Modo oscuro
+                                    </button>
                                 </li>
                             </ul>
                         </li>
                     </ul>
                 </div>
+
+                {% if user.is_authenticated %}
+                <div class="usuario-navbar ms-3">
+                    <span>👤 {{ user.username }}</span>
+                </div>
+                {% endif %}
+
             </div>
         </nav>
     </header>
 
-
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-info alert-dismissible fade show cartel-bienvenida" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 
 
 
@@ -143,7 +178,7 @@
             <div class="carousel-item">
                 <img src="{% static 'app1/imagenes/grupoTWD.png' %}" class="d-block w-100" alt="portada">
             </div>
-            
+
         </div>
         <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>

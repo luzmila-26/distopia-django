@@ -1,7 +1,10 @@
-
 from django.shortcuts import render, redirect, get_object_or_404
 from django.views.decorators.http import require_POST
-from catalogo.models import Obra, Personaje
+from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib import messages
+from catalogo.models import Obra, Personaje, Resena, Favorito
 
 
 def index(request):
@@ -9,27 +12,21 @@ def index(request):
         'hunger_games': Obra.objects.filter(
             titulo__iexact='Los Juegos del Hambre'
         ).first(),
-
         'walking_dead': Obra.objects.filter(
             titulo__iexact='Los muertos vivientes'
         ).first(),
-
         'maze_runner': Obra.objects.filter(
             titulo__iexact='El corredor del laberinto'
         ).first(),
-
         'vampire_diaries': Obra.objects.filter(
             titulo__iexact='Los diarios vampíricos'
         ).first(),
-
         'divergent': Obra.objects.filter(
             titulo__iexact='divergente'
         ).first(),
     }
 
-    return render(request, 'app1/index.html', {
-        'obras': obras
-    })
+    return render(request, 'app1/index.html', {'obras': obras})
 
 
 def contacto(request):
@@ -37,14 +34,50 @@ def contacto(request):
 
 
 def registrarme(request):
-    return render(request, 'app1/registro.html')
+    if request.method == 'POST':
+        formulario = UserCreationForm(request.POST)
+
+        if formulario.is_valid():
+            usuario = formulario.save()
+            login(request, usuario)
+            messages.success(
+                request, f"¡Bienvenida, {usuario.username}! Ya sos parte de Distopía."
+            )
+
+            return redirect('inicio')
+    else:
+        formulario = UserCreationForm()
+
+    return render(request, 'app1/registro.html', {
+        'formulario': formulario
+    })
 
 
 def iniciar_sesion(request):
-    return redirect('inicio')
+    if request.method == 'POST':
+        username = request.POST.get('username')
+        password = request.POST.get('password')
+
+        usuario = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if usuario is not None:
+            login(request, usuario)
+            messages.success(
+                request, f"¡Bienvenida, {usuario.username}! Ya sos parte de Distopía."
+            )
+            return redirect('inicio')
+
+        messages.error(request, 'Usuario o contraseña incorrectos.')
+
+    return render(request, 'app1/Formulario.html')
 
 
 def cerrar_sesion(request):
+    logout(request)
     return redirect('inicio')
 
 
@@ -85,42 +118,44 @@ def buscar_historias(request):
     })
 
 
+@login_required(login_url='iniciar_sesion')
 def favoritos(request):
-    ids_favoritos = request.session.get('favoritos', [])
+    favoritos_usuario = Favorito.objects.filter(
+        usuario=request.user
+    ).select_related('obra')
 
-    obras_favoritas = Obra.objects.filter(
-        id__in=ids_favoritos
-    )
+    obras_favoritas = [favorito.obra for favorito in favoritos_usuario]
 
     return render(request, 'app1/favoritos.html', {
         'obras_favoritas': obras_favoritas
     })
 
+
+@login_required(login_url='iniciar_sesion')
 @require_POST
 def agregar_favorito(request, obra_id):
-    get_object_or_404(Obra, id=obra_id)
+    obra = get_object_or_404(Obra, id=obra_id)
 
-    ids_favoritos = request.session.get('favoritos', [])
-
-    if obra_id not in ids_favoritos:
-        ids_favoritos.append(obra_id)
-
-    request.session['favoritos'] = ids_favoritos
+    Favorito.objects.get_or_create(
+        usuario=request.user,
+        obra=obra
+    )
 
     return redirect('inicio')
 
 
+@login_required(login_url='iniciar_sesion')
 @require_POST
 def quitar_favorito(request, obra_id):
-    ids_favoritos = request.session.get('favoritos', [])
+    favorito = get_object_or_404(
+        Favorito,
+        usuario=request.user,
+        obra_id=obra_id
+    )
 
-    if obra_id in ids_favoritos:
-        ids_favoritos.remove(obra_id)
-
-    request.session['favoritos'] = ids_favoritos
+    favorito.delete()
 
     return redirect('favoritos')
-from catalogo.models import Resena
 
 @require_POST
 def agregar_resena(request, obra_id):
@@ -138,21 +173,27 @@ def agregar_resena(request, obra_id):
 
     return redirect('ver_resenas', obra_id=obra.id)
 
+
 def ver_resenas(request, obra_id):
     obra = get_object_or_404(Obra, id=obra_id)
-    resenas = Resena.objects.filter(obra=obra).order_by('-fecha_publicacion')
+    resenas = Resena.objects.filter(
+        obra=obra
+    ).order_by('-fecha_publicacion')
 
     return render(request, 'app1/resenas.html', {
         'obra': obra,
         'resenas': resenas
     })
-    
+
+
 def lista_resenas(request):
     obras = Obra.objects.all()
+
     return render(request, 'app1/lista_resenas.html', {
         'obras': obras
     })
-    
+
+
 def lista_personajes(request):
     personajes = Personaje.objects.select_related('obra').all()
 
