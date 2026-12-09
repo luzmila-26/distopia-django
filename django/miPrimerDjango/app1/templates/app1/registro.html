@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
@@ -27,52 +26,41 @@
     </header>
 
     <div class="container-portada">
-        <img class="img-portada"
-            src="{% static 'app1/imagenes/portadaARCHIVO.png' %}"
-            alt="Portada Archivo Central">
+        <img class="img-portada" src="{% static 'app1/imagenes/portadaARCHIVO.png' %}" alt="Portada Archivo Central">
     </div>
 
     <hr>
     <br>
 
-    <form class="px-4 py-3" method="POST" action="{% url 'registrarme' %}">
+    <form class="px-4 py-3" method="POST" action="{% url 'registrarme' %}" autocomplete="off">
         {% csrf_token %}
 
         <h2>Crear una cuenta</h2>
 
         {% if formulario.errors %}
-            <div class="alert alert-danger">
-                <strong>No se pudo crear la cuenta:</strong>
+        <div class="alert alert-danger">
+            <strong>No se pudo crear la cuenta:</strong>
 
-                {% for campo, errores in formulario.errors.items %}
-                    {% for error in errores %}
-                        <p class="mb-1">{{ error }}</p>
-                    {% endfor %}
-                {% endfor %}
-            </div>
+            {% for campo, errores in formulario.errors.items %}
+            {% for error in errores %}
+            <p class="mb-1">{{ error }}</p>
+            {% endfor %}
+            {% endfor %}
+        </div>
         {% endif %}
 
         <div class="mb-3">
             <label for="username" class="form-label">Nombre de usuario</label>
 
-            <input type="text"
-                class="form-control"
-                name="username"
-                id="username"
-                placeholder="Ejemplo: Luna"
-                value="{{ formulario.username.value|default:'' }}"
-                required>
+            <input type="text" class="form-control" name="username" id="username" placeholder="Ejemplo: Luna"
+                value="{{ formulario.username.value|default:'' }}" required>
         </div>
 
         <div class="mb-3">
             <label for="password1" class="form-label">Contraseña</label>
 
-            <input type="password"
-                class="form-control"
-                name="password1"
-                id="password1"
-                placeholder="Creá una contraseña segura"
-                required>
+            <input type="password" class="form-control" name="password1" id="password1"
+                placeholder="Creá una contraseña segura" required>
 
             <small class="text-muted">
                 La contraseña debe tener al menos 8 caracteres.
@@ -86,15 +74,11 @@
                 Confirmar contraseña
             </label>
 
-            <input type="password"
-                class="form-control"
-                name="password2"
-                id="password2"
-                placeholder="Escribí nuevamente tu contraseña"
-                required>
+            <input type="password" class="form-control" name="password2" id="password2"
+                placeholder="Escribí nuevamente tu contraseña" required>
         </div>
 
-        <button type="submit" class="btn btn-primary px-4 py-2">
+        <button type="submit" btn btn-outline-light px-4 py-2">
             Crear cuenta
         </button>
 
@@ -108,4 +92,5 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
+
 </html>

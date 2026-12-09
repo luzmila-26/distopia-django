@@ -67,13 +67,13 @@
     <hr>
     <br>
 
-    <form id="login-form" class="px-4 py-3" method="POST" action="{% url 'iniciar_sesion' %}">
+    <form id="login-form" class="px-4 py-3" method="POST" action="{% url 'iniciar_sesion' %}" autocomplete="off">
 
         {% csrf_token %}
 
         {% if messages %}
         {% for mensaje in messages %}
-        <div class="alert alert-danger">
+        <div class="alert alert-danger" role="alert">
             {{ mensaje }}
         </div>
         {% endfor %}
@@ -96,13 +96,13 @@
             <input type="password" class="form-control" id="password" name="password" placeholder="Contraseña" required>
         </div>
 
-        <button type="submit" class="btn btn-primary px-4 py-2">
+        <button type="submit" btn btn-outline-light px-4 py-2>
             Iniciar sesión
         </button>
 
         <p class="mt-3">
             ¿Todavía no tenés una cuenta?
-            <a >Crear una cuenta</a>
+            <a href="{% url 'registrarme' %}">Crear una cuenta</a>
         </p>
 
     </form>
