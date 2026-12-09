@@ -7,12 +7,12 @@
 {% block contenido %}
 <div class="container py-5">
 
-    <h1>Reseñas</h1>
+    <h1 class="h5-6 submit">Reseñas</h1>
 
     {% include 'app1/componentes/mensajes.html' %}
 
     {% if user.is_authenticated %}
-        <h2>Escribir una reseña</h2>
+        <h2 class="h5-6 submit">Escribir una reseña</h2>
 
         <form method="POST" action="{% url 'agregar_resena' obra.id %}">
             {% csrf_token %}
@@ -24,14 +24,14 @@
             </button>
         </form>
     {% else %}
-        <p>Para publicar una reseña, tenés que
+        <p class="h5-6 submit">Para publicar una reseña, tenés que
             <a href="{% url 'iniciar_sesion' %}">iniciar sesión</a>.
         </p>
     {% endif %}
-
+s
     <hr>
 
-    <h2>Reseñas publicadas</h2>
+    <h2 class="h5-6 submit">Reseñas publicadas</h2>
 
     {% for resena in resenas %}
         <div class="card mb-3">
@@ -46,5 +46,10 @@
         <p>Todavía no hay reseñas para esta obra.</p>
     {% endfor %}
 
+</div>
+<div class="botones-pdf">
+    <button onclick="window.print()">
+        Imprimir / Guardar como PDF
+    </button>
 </div>
 {% endblock %}

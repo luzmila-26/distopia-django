@@ -1120,3 +1120,21 @@ html.modo-claro #theme-toggle {
 .footer-contacto a {
     text-decoration: none;
 }
+@media print {
+    nav,
+    header,
+    footer,
+    .botones-pdf {
+        display: none !important;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    * {
+        color: black !important;
+        box-shadow: none !important;
+    }
+}

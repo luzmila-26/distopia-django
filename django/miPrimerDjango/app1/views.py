@@ -220,16 +220,22 @@ def agregar_resena(request, obra_id):
     return redirect('ver_resenas', obra_id=obra.id)
 
 
+
 def ver_resenas(request, obra_id):
     obra = get_object_or_404(Obra, id=obra_id)
+
     resenas = Resena.objects.filter(
         obra=obra
     ).order_by('-fecha_publicacion')
 
+    formulario = ResenaForm()
+
     return render(request, 'app1/resenas.html', {
         'obra': obra,
-        'resenas': resenas
+        'resenas': resenas,
+        'formulario': formulario
     })
+
 
 
 def lista_resenas(request):
