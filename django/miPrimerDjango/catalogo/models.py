@@ -47,13 +47,15 @@ class Favorito(models.Model):
 
 class Resena(models.Model):
     usuario = models.ForeignKey(
-    User,
-    on_delete=models.SET_NULL,
-    null=True,
-    blank=True
-)
-   
-    obra = models.ForeignKey(Obra, on_delete=models.CASCADE)
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+    obra = models.ForeignKey(
+        Obra,
+        on_delete=models.CASCADE
+    )
     puntuacion = models.PositiveSmallIntegerField()
     comentario = models.TextField()
     fecha_publicacion = models.DateTimeField(auto_now_add=True)
@@ -62,4 +64,5 @@ class Resena(models.Model):
         unique_together = ('usuario', 'obra')
 
     def __str__(self):
-        return f'{self.usuario.username} - {self.obra.titulo}'
+        nombre_usuario = self.usuario.username if self.usuario else 'Usuario'
+        return f'{nombre_usuario} - {self.obra.titulo}'

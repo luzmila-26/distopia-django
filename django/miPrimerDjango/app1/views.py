@@ -6,6 +6,8 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib import messages
 from catalogo.models import Obra, Personaje, Resena, Favorito
 from app1.models import MensajeContacto
+from app1.forms import ContactoForm, ResenaForm
+from django.contrib.auth.forms import AuthenticationForm
 
 
 def index(request):
@@ -30,26 +32,31 @@ def index(request):
     return render(request, 'app1/index.html', {'obras': obras})
 
 
+
 def contacto(request):
     if request.method == 'POST':
-        nombre = request.POST.get('nombre', '').strip()
-        correo = request.POST.get('correo', '').strip()
-        asunto = request.POST.get('asunto', '').strip()
-        mensaje = request.POST.get('mensaje', '').strip()
+        formulario = ContactoForm(request.POST)
 
-        if nombre and correo and asunto and mensaje:
+        if formulario.is_valid():
             MensajeContacto.objects.create(
-                nombre=nombre,
-                correo=correo,
-                asunto=asunto,
-                mensaje=mensaje
+                nombre=formulario.cleaned_data['nombre'],
+                correo=formulario.cleaned_data['correo'],
+                asunto=formulario.cleaned_data['asunto'],
+                mensaje=formulario.cleaned_data['mensaje']
             )
-            messages.success(request, '¡Tu mensaje se envió correctamente!')
+
+            messages.success(
+                request,
+                '¡Tu mensaje se envió correctamente!'
+            )
             return redirect('contacto')
+    else:
+        formulario = ContactoForm()
 
-        messages.error(request, 'Completá todos los campos.')
+    return render(request, 'app1/contacto.html', {
+        'formulario': formulario
+    })
 
-    return render(request, 'app1/contacto.html')
 
 def registrarme(request):
     if request.method == 'POST':
@@ -72,27 +79,26 @@ def registrarme(request):
 
 
 def iniciar_sesion(request):
+    formulario = AuthenticationForm(request, data=request.POST or None)
+
     if request.method == 'POST':
-        username = request.POST.get('username')
-        password = request.POST.get('password')
-
-        usuario = authenticate(
-            request,
-            username=username,
-            password=password
-        )
-
-        if usuario is not None:
+        if formulario.is_valid():
+            usuario = formulario.get_user()
             login(request, usuario)
+
             messages.success(
-                request, f"¡Bienvenida, {usuario.username}! Ya sos parte de Distopía."
+                request,
+                f"¡Hola de Nuevo, {usuario.username}! Navega por Distopía."
             )
             return redirect('inicio')
 
-        messages.error(request, 'Usuario o contraseña incorrectos.')
+        messages.error(request, 'Mmmmm....Revisá los datos ingresados.')
 
-    return render(request, 'app1/Formulario.html')
-
+    return render(
+        request,
+        'app1/Formulario.html',
+        {'formulario': formulario}
+    )
 
 def cerrar_sesion(request):
     logout(request)
@@ -175,19 +181,41 @@ def quitar_favorito(request, obra_id):
 
     return redirect('favoritos')
 
+
+
+@login_required(login_url='iniciar_sesion')
 @require_POST
 def agregar_resena(request, obra_id):
     obra = get_object_or_404(Obra, id=obra_id)
 
-    puntuacion = request.POST.get('puntuacion')
-    comentario = request.POST.get('comentario', '').strip()
+    formulario = ResenaForm(request.POST)
 
-    if puntuacion and puntuacion.isdigit() and 1 <= int(puntuacion) <= 5 and comentario:
-        Resena.objects.create(
-            obra=obra,
-            puntuacion=int(puntuacion),
-            comentario=comentario
+    if formulario.is_valid():
+
+        if Resena.objects.filter(
+            usuario=request.user,
+            obra=obra
+        ).exists():
+            messages.error(
+                request,
+                'Ya publicaste una reseña para esta obra.'
+            )
+            return redirect('ver_resenas', obra_id=obra.id)
+
+        resena = formulario.save(commit=False)
+        resena.obra = obra
+        resena.usuario = request.user
+        resena.save()
+
+        messages.success(
+            request,
+            '¡Tu reseña ya se publicó correctamente!'
         )
+
+    else:
+        for campo, errores in formulario.errors.items():
+            for error in errores:
+                messages.error(request, error)
 
     return redirect('ver_resenas', obra_id=obra.id)
 
